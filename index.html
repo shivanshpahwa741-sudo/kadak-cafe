@@ -9,10 +9,11 @@
   <title>Kadak Coffee &amp; Bakes | Filter coffee and fresh bakes in Koramangala</title>
   <meta name="description" content="Kadak Coffee &amp; Bakes is a small neighbourhood cafe in Koramangala, Bengaluru serving South Indian filter coffee, pour overs and bakes made fresh every morning.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <!-- Google Fonts: DM Serif Display for headings, Inter for everything else. -->
+  <!-- Google Fonts: DM Serif Display for headings, Inter for body text, and
+       Caveat for the chalkboard and the handwritten notes. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,48 +47,50 @@
 
   <main>
 
-    <!-- ============ HERO ============ -->
+    <!-- ============ HERO ============
+         Two column grid. The left column holds the text and lines up with
+         the rest of the page, the right column is a photograph that runs
+         off the edge of the screen. -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow">Koramangala 5th Block, Bengaluru</p>
-          <h1>Strong coffee.<br>Warm bakes.<br>No fuss.</h1>
-          <p class="lede">
-            We roast in small batches, grind to order and bake everything the same morning
-            you eat it. Seventeen seats, one espresso machine and a filter that has been
-            running since 2019.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="menu.html">See the menu</a>
-            <a class="btn btn-ghost" href="contact.html">Find us</a>
-          </div>
-          <p class="hours-strip">
-            Open daily <strong>7:30 am to 9:30 pm</strong> &middot; Closed second Monday
-          </p>
+      <div class="hero-copy">
+        <p class="eyebrow">Koramangala 5th Block, Bengaluru</p>
+        <h1>Strong coffee.<br>Warm bakes.<br>No fuss.</h1>
+        <p class="lede">
+          Seventeen seats, one room, and a filter that has been running since 2019.
+          Everything on the counter was baked the same morning you eat it.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="menu.html">See the menu</a>
+          <a class="btn btn-ghost" href="contact.html">Find us</a>
         </div>
+        <p class="hours-strip">
+          Open daily <strong>7:30 am to 9:30 pm</strong> &middot; Closed second Monday
+        </p>
+      </div>
 
-        <div class="hero-art">
-          <img src="images/hero-cup.svg" alt="Illustration of a filter coffee tumbler and davara">
-        </div>
+      <div class="hero-photo ph">
+        <img src="images/photos/hero-counter.jpg"
+             alt="Coffee being brewed by hand on the counter at Kadak Coffee and Bakes">
+        <p class="hero-tag">first pour goes on at 7:30</p>
       </div>
     </section>
 
     <!-- ============ THREE THINGS ============ -->
     <section class="section">
       <div class="wrap">
-        <h2 class="section-title">What we actually do well</h2>
+        <h2 class="section-title scribble">What we actually do well</h2>
         <!-- CSS Grid, three columns on desktop, one on mobile. -->
         <div class="card-grid">
           <article class="card">
-            <img class="card-icon" src="images/icon-filter.svg" alt="">
+            <span class="card-num">01</span>
             <h3>Filter coffee, done properly</h3>
             <p>
               Chikmagalur beans, 80:20 with chicory, brewed in a steel drip and served
-              in a tumbler and davara. Two rupees cheaper if you bring your own flask.
+              in a tumbler and davara. Ten rupees off if you bring your own flask.
             </p>
           </article>
           <article class="card">
-            <img class="card-icon" src="images/icon-croissant.svg" alt="">
+            <span class="card-num">02</span>
             <h3>Bakes out of the oven at 7 am</h3>
             <p>
               Croissants, banana bread, masala buns and a cardamom cake that sells out
@@ -95,7 +98,7 @@
             </p>
           </article>
           <article class="card">
-            <img class="card-icon" src="images/icon-chair.svg" alt="">
+            <span class="card-num">03</span>
             <h3>A table you can sit at</h3>
             <p>
               Plug points at every seat, wifi that works, and nobody will rush you out
@@ -106,8 +109,12 @@
       </div>
     </section>
 
-    <!-- ============ TODAY'S COUNTER (small highlight strip) ============ -->
+    <!-- ============ NUMBER STRIP ============
+         The coffee bean photograph sits behind this at low opacity. -->
     <section class="strip">
+      <div class="strip-bg ph">
+        <img src="images/photos/texture-beans.jpg" alt="">
+      </div>
       <div class="wrap strip-inner">
         <div class="strip-item">
           <span class="strip-num">6</span>
@@ -127,31 +134,62 @@
     <!-- ============ FEATURED ITEMS ============ -->
     <section class="section">
       <div class="wrap">
-        <h2 class="section-title">Ordered the most this month</h2>
+        <h2 class="section-title scribble">Ordered the most this month</h2>
         <div class="feature-grid">
           <article class="feature">
-            <div class="feature-art feature-art--a"></div>
+            <div class="ph">
+              <img src="images/photos/item-filter.jpg" alt="A cup of filter coffee on a wooden table">
+            </div>
             <div class="feature-body">
               <h3>Kadak Filter <span class="price">&#8377;70</span></h3>
               <p>The house pour. Strong, sweet by default, ask for less sugar if you want it.</p>
             </div>
           </article>
           <article class="feature">
-            <div class="feature-art feature-art--b"></div>
+            <div class="ph">
+              <img src="images/photos/item-bakes.jpg" alt="Butter croissants on a plate">
+            </div>
             <div class="feature-body">
-              <h3>Cardamom Cake <span class="price">&#8377;130</span></h3>
-              <p>A single slice, baked in a loaf tin, slightly underbaked in the middle on purpose.</p>
+              <h3>Butter Croissant <span class="price">&#8377;90</span></h3>
+              <p>Laminated over two days, baked at six, usually gone by eleven on a Sunday.</p>
             </div>
           </article>
           <article class="feature">
-            <div class="feature-art feature-art--c"></div>
+            <div class="ph">
+              <img src="images/photos/texture-crumb.jpg" alt="Close up of the crumb of a freshly baked bun">
+            </div>
             <div class="feature-body">
               <h3>Masala Bun <span class="price">&#8377;60</span></h3>
               <p>Onion, green chilli, curry leaf. Best eaten standing at the counter.</p>
             </div>
           </article>
         </div>
-        <p class="center-link"><a class="text-link" href="menu.html">See the full menu and prices</a></p>
+        <p class="center-link"><a class="text-link" href="menu.html">See the full board and prices</a></p>
+      </div>
+    </section>
+
+    <!-- ============ DARK BAKING SECTION ============
+         The big contrast block. Photo on the left, the morning on the right. -->
+    <section class="section section--dark torn-bottom">
+      <div class="wrap duo-grid">
+        <div class="ph">
+          <img src="images/photos/item-bread.jpg" alt="A loaf of bread cut open on a wooden board">
+        </div>
+        <div>
+          <p class="eyebrow">Baked this morning, not last night</p>
+          <h2 class="section-title scribble">The oven goes on before the lights do</h2>
+          <p class="lede">
+            Meghana starts at four. Whatever is still on the counter at half past nine
+            is given away that night, so nothing is ever sold to you a day old. It is
+            the only rule in the place that has never been broken.
+          </p>
+          <ul class="duo-list">
+            <li><span class="when">4:00 am</span> <span>Dough out of the fridge, oven on</span></li>
+            <li><span class="when">6:00 am</span> <span>Croissants and buns in</span></li>
+            <li><span class="when">7:30 am</span> <span>Shutters up, first filter poured</span></li>
+            <li><span class="when">9:30 pm</span> <span>Whatever is left goes out the door</span></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -159,8 +197,8 @@
     <section class="quote-band">
       <div class="wrap">
         <blockquote>
-          &ldquo;I did not want a cafe that looked like every other cafe. I wanted the
-          kind of place where the person behind the counter knows what you drink.&rdquo;
+          I did not want a cafe that looked like every other cafe. I wanted the
+          kind of place where the person behind the counter knows what you drink.
           <cite>Meghana Rao, owner</cite>
         </blockquote>
       </div>
@@ -205,7 +243,7 @@
       </div>
     </div>
     <div class="wrap footer-bottom">
-      <p>&copy; 2026 Kadak Coffee &amp; Bakes. Built as a student project for the Website Development course.</p>
+      <p>&copy; 2026 Kadak Coffee &amp; Bakes. Built as a student project for the Website Development course. Photographs are public domain (CC0).</p>
     </div>
   </footer>
 

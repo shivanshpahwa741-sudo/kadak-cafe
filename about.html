@@ -10,7 +10,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -54,7 +54,7 @@
     <section class="section">
       <div class="wrap story-grid">
         <div class="story-text">
-          <h2>How it started</h2>
+          <h2 class="section-title scribble">How it started</h2>
           <p>
             Meghana Rao spent six years in a marketing job in Bellandur and left it in
             2018 without a plan. She started baking at home and supplying two small
@@ -73,8 +73,13 @@
             something from yesterday.
           </p>
         </div>
+        <!-- Stuck down slightly crooked, with a strip of tape, so the page does
+             not look like everything was dropped into a perfect grid. -->
         <aside class="story-side">
-          <img src="images/shopfront.svg" alt="Flat illustration of the Kadak Coffee and Bakes shopfront">
+          <div class="ph ph--framed tilt-r taped">
+            <img src="images/photos/interior.jpg"
+                 alt="Tables and stools by the window inside Kadak Coffee and Bakes">
+          </div>
         </aside>
       </div>
     </section>
@@ -82,9 +87,13 @@
     <!-- Two explainers side by side -->
     <section class="section section--tint">
       <div class="wrap">
-        <h2 class="section-title">The two things we are fussy about</h2>
+        <h2 class="section-title scribble">The two things we are fussy about</h2>
         <div class="split-grid">
           <article class="split">
+            <div class="ph">
+              <img src="images/photos/counter.jpg" alt="Coffee being brewed on the counter">
+            </div>
+            <div class="split-body">
             <h3>The coffee</h3>
             <p>
               The house blend is 80 percent arabica and robusta from an estate near
@@ -100,8 +109,13 @@
               We also pull espresso and do a pour over of a single origin that changes
               every week, but the filter is the one we would like you to try first.
             </p>
+            </div>
           </article>
           <article class="split">
+            <div class="ph">
+              <img src="images/photos/item-bakes.jpg" alt="Croissants fresh out of the oven">
+            </div>
+            <div class="split-body">
             <h3>The baking</h3>
             <p>
               Baking starts at 4 am. Croissants are laminated over three days, the
@@ -117,15 +131,19 @@
               Everything we make is vegetarian, and the kitchen keeps no egg except in
               the bakes, which is marked on the counter board.
             </p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Timeline. Built with a plain <ol> and styled with CSS pseudo elements. -->
-    <section class="section">
+    <!-- Timeline. Built with a plain <ol> and styled with CSS pseudo elements.
+         It sits on the dark background so it stands apart from the two
+         cream sections either side of it. -->
+    <section class="section section--dark torn-bottom">
       <div class="wrap">
-        <h2 class="section-title">A day here</h2>
+        <p class="eyebrow">Seven thirty to nine thirty</p>
+        <h2 class="section-title scribble">A day here</h2>
         <ol class="timeline">
           <li>
             <span class="time">4:00 am</span>
@@ -162,8 +180,8 @@
     <section class="quote-band">
       <div class="wrap">
         <blockquote>
-          &ldquo;People keep telling me to open a second branch. I do not want a second
-          branch. I want this one to be good.&rdquo;
+          People keep telling me to open a second branch. I do not want a second
+          branch. I want this one to be good.
           <cite>Meghana Rao, owner</cite>
         </blockquote>
       </div>
