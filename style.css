@@ -1,0 +1,999 @@
+/* ===========================================================
+   Kadak Coffee & Bakes
+   One stylesheet for all four pages.
+
+   Order of this file:
+   1. Variables
+   2. Reset and base
+   3. Layout helpers
+   4. Header and navigation
+   5. Buttons and links
+   6. Home page sections
+   7. Menu page
+   8. About page
+   9. Contact page
+   10. Footer
+   11. Responsive breakpoints
+   =========================================================== */
+
+
+/* ---------- 1. VARIABLES -----------------------------------
+   Every colour and spacing value used on the site is declared
+   once here. Change a value here and it changes everywhere,
+   which is how the whole palette got swapped in one edit. */
+
+:root {
+  --ink:        #241a14;   /* near black brown, body text and footer */
+  --ink-soft:   #5c4a3d;   /* muted brown for secondary text */
+  --cream:      #faf5ee;   /* page background, warmer than white */
+  --cream-deep: #f1e7d9;   /* tinted section background */
+  --accent:     #c2552f;   /* burnt orange, buttons and links */
+  --accent-dk:  #9d4323;   /* hover state */
+  --line:       #e0d3c2;   /* hairline borders */
+  --white:      #ffffff;
+
+  --wrap:   1120px;        /* max content width */
+  --gap:    24px;
+  --gap-lg: 48px;
+  --radius: 4px;           /* kept small on purpose, this is not a rounded site */
+
+  --serif: "DM Serif Display", Georgia, serif;
+  --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ---------- 2. RESET AND BASE ------------------------------ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* padding and border count inside the width */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;        /* DM Serif Display only ships one weight */
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: 3.2rem; }
+h2 { font-size: 2.1rem; }
+h3 { font-size: 1.25rem; }
+
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+
+img {
+  max-width: 100%;
+  height: auto;            /* stops images overflowing on small screens */
+  display: block;
+}
+
+a { color: var(--accent); }
+
+ul { list-style: none; }
+
+
+/* ---------- 3. LAYOUT HELPERS ------------------------------ */
+
+/* .wrap centres the content and keeps it off the edges of a phone */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 84px 0;
+}
+
+.section--tint {
+  background: var(--cream-deep);
+}
+
+.section-title {
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.lede {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  max-width: 56ch;         /* a line longer than this gets hard to read */
+}
+
+.small {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.center-link {
+  margin-top: 36px;
+  text-align: center;
+}
+
+
+/* ---------- 4. HEADER AND NAVIGATION ----------------------- */
+
+.site-header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  position: sticky;        /* stays at the top while you scroll */
+  top: 0;
+  z-index: 50;
+}
+
+/* Flexbox puts the logo at one end and the nav at the other */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 74px;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo-dot { color: var(--accent); }
+
+/* The small line under the logo word */
+.logo-sub {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 32px;
+}
+
+.site-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 0;
+  position: relative;
+}
+
+/* The underline on hover is drawn with a pseudo element so it can
+   animate its width without moving any real content around */
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  width: 100%;
+}
+
+.site-nav a.active { color: var(--accent); }
+
+/* Hamburger. Hidden on desktop, shown under 760px. */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-toggle .bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--ink);
+  margin: 0 auto;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* When the menu is open the three bars turn into an X */
+.nav-toggle.open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open .bar:nth-child(2) { opacity: 0; }
+.nav-toggle.open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* ---------- 5. BUTTONS AND LINKS --------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+  font-family: var(--sans);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dk);
+  border-color: var(--accent-dk);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 0 26px;
+}
+
+.text-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.text-link:hover {
+  color: var(--accent-dk);
+  border-color: var(--accent-dk);
+}
+
+
+/* ---------- 6. HOME PAGE ----------------------------------- */
+
+.hero {
+  padding: 92px 0 84px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Grid: text on the left, illustration on the right.
+   The 1.15fr / 0.85fr split gives the text a bit more room. */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  margin-bottom: 24px;
+}
+
+.hours-strip {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.hero-art img {
+  width: 100%;
+}
+
+/* Three feature cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 34px 28px;
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 20px;
+}
+
+.card h3 { margin-bottom: 12px; }
+
+.card p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Dark number strip */
+.strip {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 54px 0;
+}
+
+.strip-inner {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 32px;
+  text-align: center;
+}
+
+.strip-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.strip-label {
+  font-size: 0.88rem;
+  opacity: 0.8;
+}
+
+/* Three featured items */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+
+.feature {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Flat colour blocks instead of photos. The owner asked for no stock
+   coffee pictures, so the visual interest is done in CSS. */
+.feature-art {
+  height: 150px;
+}
+
+.feature-art--a { background: #6b4226; }
+.feature-art--b { background: #c2552f; }
+.feature-art--c { background: #8a6a3d; }
+
+.feature-body { padding: 24px; }
+
+.feature-body h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.feature-body p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+/* Quote band */
+.quote-band {
+  background: var(--cream-deep);
+  padding: 72px 0;
+}
+
+.quote-band blockquote {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  line-height: 1.4;
+  max-width: 48ch;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quote-band cite {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: 24px;
+}
+
+/* Call to action band */
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 44px;
+}
+
+.cta-inner h2 { margin-bottom: 10px; }
+
+.cta-inner p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- 7. INNER PAGE HEAD + MENU ---------------------- */
+
+.page-head {
+  padding: 72px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head h1 { margin-bottom: 20px; }
+
+.menu-wrap .section-title {
+  margin-top: 56px;
+}
+
+.menu-wrap .section-title:first-child {
+  margin-top: 0;
+}
+
+/* The table is wrapped in its own scroll area on small screens,
+   see the breakpoint at the bottom of this file. */
+.menu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+}
+
+.menu-table caption {
+  caption-side: bottom;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding-top: 12px;
+}
+
+.menu-table th,
+.menu-table td {
+  text-align: left;
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.menu-table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+}
+
+.menu-table tbody td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu-table td:nth-child(2) {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+.menu-table .num {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Alternate row tint makes a long price list easier to follow */
+.menu-table tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.018);
+}
+
+.note-box {
+  margin-top: 56px;
+  background: var(--cream-deep);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 30px 32px;
+}
+
+.note-box h3 { margin-bottom: 14px; }
+
+.note-box ul li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.note-box ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+
+/* ---------- 8. ABOUT PAGE ---------------------------------- */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.story-text h2 { margin-bottom: 20px; }
+
+.story-text p { color: var(--ink-soft); }
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--gap-lg);
+}
+
+.split {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 36px 34px;
+}
+
+.split h3 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.split p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Timeline: the vertical line is a border on the <ol>, and each
+   dot is a pseudo element sitting on top of it. */
+.timeline {
+  list-style: none;
+  border-left: 2px solid var(--line);
+  margin-left: 10px;
+  padding-left: 34px;
+  max-width: 680px;
+}
+
+.timeline li {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.timeline li:last-child { padding-bottom: 0; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -43px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  background: var(--accent);
+  border: 3px solid var(--cream);
+  border-radius: 50%;
+}
+
+.timeline .time {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.timeline p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+
+/* ---------- 9. CONTACT PAGE -------------------------------- */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.detail-block {
+  margin-bottom: 40px;
+}
+
+.detail-block:last-child { margin-bottom: 0; }
+
+.detail-block h2 {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.detail-block p { color: var(--ink-soft); }
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-table th,
+.hours-table td {
+  text-align: left;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.hours-table th { color: var(--ink); }
+.hours-table td { color: var(--ink-soft); text-align: right; }
+
+.plain-list li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.plain-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* Form */
+.contact-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 38px 34px;
+}
+
+.contact-form-wrap h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.enquiry-form { margin-top: 26px; }
+
+.field { margin-bottom: 20px; }
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* :focus is a pseudo class. This is the outline you see when you
+   tab through the form with a keyboard, so do not remove it. */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--white);
+}
+
+/* script.js adds .invalid when a field fails validation */
+.field input.invalid,
+.field textarea.invalid {
+  border-color: #b3261e;
+  background: #fdf4f3;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 0.82rem;
+  margin: 6px 0 0;
+  min-height: 1px;
+}
+
+.form-success {
+  margin-top: 18px;
+  padding: 14px 16px;
+  background: #eef5ec;
+  border-left: 4px solid #3f7d36;
+  color: #2d5c27;
+  font-size: 0.92rem;
+  border-radius: var(--radius);
+}
+
+/* FAQ */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px var(--gap);
+}
+
+.faq h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.faq p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+}
+
+
+/* ---------- 10. FOOTER ------------------------------------- */
+
+.site-footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 64px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap-lg);
+  padding-bottom: 48px;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  margin-bottom: 14px;
+}
+
+.footer-head {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.footer-text {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  opacity: 0.82;
+}
+
+.footer-text a {
+  color: var(--cream);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(250, 245, 238, 0.3);
+}
+
+.footer-text a:hover { border-color: var(--accent); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(250, 245, 238, 0.14);
+  padding-top: 22px;
+  padding-bottom: 26px;
+}
+
+.footer-bottom p {
+  font-size: 0.82rem;
+  opacity: 0.6;
+}
+
+
+/* ---------- 11. RESPONSIVE --------------------------------- */
+
+/* Tablet and small laptop. Three columns drop to two, the two
+   column page layouts stack. */
+@media (max-width: 900px) {
+
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 1.8rem; }
+
+  .hero { padding: 64px 0 56px; }
+  .hero h1 { font-size: 3rem; }
+
+  .hero-grid,
+  .story-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  /* Push the illustration below the text on the home page */
+  .hero-art {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .card-grid,
+  .feature-grid,
+  .faq-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+
+  .section { padding: 64px 0; }
+
+  .quote-band blockquote { font-size: 1.5rem; }
+}
+
+
+/* Phone. Navigation collapses into the hamburger. */
+@media (max-width: 760px) {
+
+  body { font-size: 16px; }
+
+  h1 { font-size: 2.2rem; }
+  .hero h1 { font-size: 2.5rem; }
+
+  .nav-toggle { display: flex; }
+
+  /* The panel is absolutely positioned under the sticky header and
+     hidden until script.js adds .open */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    display: none;
+  }
+
+  .site-nav.open { display: block; }
+
+  .site-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 20px;
+  }
+
+  .site-nav li { border-bottom: 1px solid var(--line); }
+  .site-nav li:last-child { border-bottom: none; }
+
+  .site-nav a {
+    display: block;
+    padding: 15px 0;
+    font-size: 1rem;
+  }
+
+  .site-nav a::after { display: none; }
+
+  .card-grid,
+  .feature-grid,
+  .faq-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section { padding: 52px 0; }
+  .page-head { padding: 48px 0 40px; }
+
+  .cta-inner { padding: 32px 26px; }
+
+  .strip-inner { gap: 26px; }
+  .strip-item { flex: 1 1 100%; }
+
+  .quote-band blockquote { font-size: 1.3rem; }
+
+  /* A four column price table cannot fit in 375px, so let it
+     scroll sideways instead of crushing the text. */
+  .menu-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .menu-table td:nth-child(2) {
+    white-space: normal;
+    min-width: 230px;
+  }
+
+  .contact-form-wrap { padding: 28px 22px; }
+}

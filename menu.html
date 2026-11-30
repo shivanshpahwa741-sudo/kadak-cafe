@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- Menu page. The prices live in real <table> elements, which is the correct
+     semantic choice here because this is genuinely tabular data. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Kadak Coffee &amp; Bakes</title>
+  <meta name="description" content="Coffee, tea, bakes and all day food at Kadak Coffee &amp; Bakes, Koramangala. Prices include taxes.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        Kadak<span class="logo-dot">.</span>
+        <span class="logo-sub">coffee &amp; bakes</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="menu.html">Menu</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Menu</p>
+        <h1>Everything we make, and what it costs</h1>
+        <p class="lede">
+          Prices are inclusive of taxes. The bakes list changes a little depending on
+          what is in the oven, so the board at the counter is the final word.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap menu-wrap">
+
+        <h2 class="section-title">Coffee</h2>
+        <table class="menu-table">
+          <caption>Served hot unless marked. Oat and almond milk add &#8377;30.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">What is in it</th>
+              <th scope="col" class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Kadak Filter</td>
+              <td>House blend with chicory, steel drip, tumbler and davara</td>
+              <td class="num">&#8377;70</td>
+            </tr>
+            <tr>
+              <td>Bella Coffee</td>
+              <td>Filter coffee sweetened with jaggery instead of sugar</td>
+              <td class="num">&#8377;80</td>
+            </tr>
+            <tr>
+              <td>Espresso</td>
+              <td>Single or double, same price</td>
+              <td class="num">&#8377;90</td>
+            </tr>
+            <tr>
+              <td>Cappuccino</td>
+              <td>Double shot, whole milk, no flavouring</td>
+              <td class="num">&#8377;160</td>
+            </tr>
+            <tr>
+              <td>Pour Over</td>
+              <td>Single origin of the week, ask what is on today</td>
+              <td class="num">&#8377;190</td>
+            </tr>
+            <tr>
+              <td>Cold Brew</td>
+              <td>Steeped eighteen hours, served over ice</td>
+              <td class="num">&#8377;180</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title">Tea and the rest</h2>
+        <table class="menu-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">What is in it</th>
+              <th scope="col" class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Masala Chai</td>
+              <td>Boiled, not steeped. Ginger and cardamom heavy</td>
+              <td class="num">&#8377;60</td>
+            </tr>
+            <tr>
+              <td>Lemon Tea</td>
+              <td>Black tea, lime, a little honey</td>
+              <td class="num">&#8377;70</td>
+            </tr>
+            <tr>
+              <td>Hot Chocolate</td>
+              <td>55 percent dark, made with milk not water</td>
+              <td class="num">&#8377;170</td>
+            </tr>
+            <tr>
+              <td>Fresh Lime Soda</td>
+              <td>Sweet, salted or both</td>
+              <td class="num">&#8377;90</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title">Out of the oven</h2>
+        <table class="menu-table">
+          <caption>Baked fresh every morning. Once it is over, it is over.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">What is in it</th>
+              <th scope="col" class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Butter Croissant</td>
+              <td>Three day lamination, plain</td>
+              <td class="num">&#8377;120</td>
+            </tr>
+            <tr>
+              <td>Masala Bun</td>
+              <td>Onion, green chilli, curry leaf</td>
+              <td class="num">&#8377;60</td>
+            </tr>
+            <tr>
+              <td>Banana Bread</td>
+              <td>Walnut, thick slice, warmed on request</td>
+              <td class="num">&#8377;110</td>
+            </tr>
+            <tr>
+              <td>Cardamom Cake</td>
+              <td>Loaf slice, soft centre</td>
+              <td class="num">&#8377;130</td>
+            </tr>
+            <tr>
+              <td>Chocolate Chip Cookie</td>
+              <td>Sea salt on top, slightly chewy</td>
+              <td class="num">&#8377;90</td>
+            </tr>
+            <tr>
+              <td>Veg Puff</td>
+              <td>Potato and peas, served hot after 4 pm</td>
+              <td class="num">&#8377;70</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title">All day plates</h2>
+        <table class="menu-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">What is in it</th>
+              <th scope="col" class="num">Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Akki Roti Plate</td>
+              <td>Two rotis, coconut chutney, served till 11 am</td>
+              <td class="num">&#8377;160</td>
+            </tr>
+            <tr>
+              <td>Paneer Tikka Sandwich</td>
+              <td>Grilled, on our own sourdough</td>
+              <td class="num">&#8377;230</td>
+            </tr>
+            <tr>
+              <td>Bombay Toastie</td>
+              <td>Potato, beetroot, green chutney, pressed</td>
+              <td class="num">&#8377;180</td>
+            </tr>
+            <tr>
+              <td>Soup and Bread</td>
+              <td>Changes daily, always vegetarian</td>
+              <td class="num">&#8377;190</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Small notes block. Uses a plain unordered list. -->
+        <div class="note-box">
+          <h3>A few things worth knowing</h3>
+          <ul>
+            <li>Students get fifteen percent off before 12 noon on weekdays. Carry your ID.</li>
+            <li>Bring your own cup or flask and we take ten rupees off any coffee.</li>
+            <li>Everything on this menu is vegetarian. The kitchen has no egg either, except in the bakes.</li>
+            <li>Bulk orders need one day's notice and a minimum of ten pieces.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-logo">Kadak Coffee &amp; Bakes</p>
+        <p class="footer-text">
+          #14, 7th Cross, 5th Block<br>
+          Koramangala, Bengaluru 560095
+        </p>
+      </div>
+      <div>
+        <p class="footer-head">Hours</p>
+        <p class="footer-text">
+          Monday to Sunday, 7:30 am to 9:30 pm<br>
+          Closed on the second Monday of each month
+        </p>
+      </div>
+      <div>
+        <p class="footer-head">Reach us</p>
+        <p class="footer-text">
+          <a href="tel:+918045678912">080 4567 8912</a><br>
+          <a href="mailto:hello@kadakcoffee.in">hello@kadakcoffee.in</a>
+        </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; 2026 Kadak Coffee &amp; Bakes. Built as a student project for the Website Development course.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

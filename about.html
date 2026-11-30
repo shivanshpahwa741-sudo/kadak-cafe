@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!-- About page. Tells the story, explains the coffee and the baking, and shows a
+     day in the cafe as a vertical timeline built with plain CSS. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Kadak Coffee &amp; Bakes</title>
+  <meta name="description" content="How Kadak Coffee &amp; Bakes started in 2019, how the filter coffee is made and what happens in the cafe through the day.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">
+        Kadak<span class="logo-dot">.</span>
+        <span class="logo-sub">coffee &amp; bakes</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+      <nav class="site-nav" id="siteNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a class="active" href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">About</p>
+        <h1>One room, seventeen seats, since 2019</h1>
+        <p class="lede">
+          We are not a chain and we are not trying to become one. This is the only
+          Kadak there is, and it is run by the people who are standing behind the counter.
+        </p>
+      </div>
+    </section>
+
+    <!-- Story: two columns on desktop, stacked on mobile -->
+    <section class="section">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <h2>How it started</h2>
+          <p>
+            Meghana Rao spent six years in a marketing job in Bellandur and left it in
+            2018 without a plan. She started baking at home and supplying two small
+            offices in HSR, which was meant to be a way to pass the time and turned
+            into something that needed a kitchen.
+          </p>
+          <p>
+            The shop on 7th Cross opened in March 2019 with eleven seats, a secondhand
+            oven and one steel coffee filter. The oven has been replaced. The filter has
+            not.
+          </p>
+          <p>
+            Nothing here is designed to scale. We bake what we can finish in a day, and
+            whatever is left at 9:30 pm goes to the staff and to the security guards on
+            the lane. We would rather run out at four in the afternoon than sell you
+            something from yesterday.
+          </p>
+        </div>
+        <aside class="story-side">
+          <img src="images/shopfront.svg" alt="Flat illustration of the Kadak Coffee and Bakes shopfront">
+        </aside>
+      </div>
+    </section>
+
+    <!-- Two explainers side by side -->
+    <section class="section section--tint">
+      <div class="wrap">
+        <h2 class="section-title">The two things we are fussy about</h2>
+        <div class="split-grid">
+          <article class="split">
+            <h3>The coffee</h3>
+            <p>
+              The house blend is 80 percent arabica and robusta from an estate near
+              Chikmagalur and 20 percent chicory. We roast in five kilo batches and we
+              do not keep a roast past three weeks.
+            </p>
+            <p>
+              It is ground fresh, packed into a steel drip filter and left to come down
+              slowly. It is served in a tumbler and davara at 70 rupees, sweetened by
+              default, and we will make it less sweet if you say so when you order.
+            </p>
+            <p>
+              We also pull espresso and do a pour over of a single origin that changes
+              every week, but the filter is the one we would like you to try first.
+            </p>
+          </article>
+          <article class="split">
+            <h3>The baking</h3>
+            <p>
+              Baking starts at 4 am. Croissants are laminated over three days, the
+              sourdough is fed every morning, and the cakes go in last so they are
+              still slightly warm when the doors open at 7:30.
+            </p>
+            <p>
+              Everything on the counter was made that day in the kitchen at the back.
+              There is no central bakery, no frozen dough and no supplier. It is why
+              the cardamom cake is gone by noon on a Saturday.
+            </p>
+            <p>
+              Everything we make is vegetarian, and the kitchen keeps no egg except in
+              the bakes, which is marked on the counter board.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline. Built with a plain <ol> and styled with CSS pseudo elements. -->
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">A day here</h2>
+        <ol class="timeline">
+          <li>
+            <span class="time">4:00 am</span>
+            <p>Oven on. Croissants that were shaped yesterday come out of the fridge to prove.</p>
+          </li>
+          <li>
+            <span class="time">6:45 am</span>
+            <p>First bakes out. The coffee filter is set up and the first drip starts coming down.</p>
+          </li>
+          <li>
+            <span class="time">7:30 am</span>
+            <p>Doors open. The morning crowd is mostly office people taking coffee to go.</p>
+          </li>
+          <li>
+            <span class="time">11:00 am</span>
+            <p>Akki roti stops. The second batch of bakes goes in if the first one is running low.</p>
+          </li>
+          <li>
+            <span class="time">1:00 pm</span>
+            <p>Quietest part of the day. This is the best time to get a table by the window.</p>
+          </li>
+          <li>
+            <span class="time">4:00 pm</span>
+            <p>Veg puffs come out hot. Students start arriving and usually stay a while.</p>
+          </li>
+          <li>
+            <span class="time">9:30 pm</span>
+            <p>Doors close. Whatever is left on the counter is given away, not kept.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="quote-band">
+      <div class="wrap">
+        <blockquote>
+          &ldquo;People keep telling me to open a second branch. I do not want a second
+          branch. I want this one to be good.&rdquo;
+          <cite>Meghana Rao, owner</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="wrap cta-inner">
+        <div>
+          <h2>Come in before noon on a weekday</h2>
+          <p>Students get fifteen percent off, and the cardamom cake is still there.</p>
+        </div>
+        <a class="btn btn-primary" href="contact.html">Get directions</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-logo">Kadak Coffee &amp; Bakes</p>
+        <p class="footer-text">
+          #14, 7th Cross, 5th Block<br>
+          Koramangala, Bengaluru 560095
+        </p>
+      </div>
+      <div>
+        <p class="footer-head">Hours</p>
+        <p class="footer-text">
+          Monday to Sunday, 7:30 am to 9:30 pm<br>
+          Closed on the second Monday of each month
+        </p>
+      </div>
+      <div>
+        <p class="footer-head">Reach us</p>
+        <p class="footer-text">
+          <a href="tel:+918045678912">080 4567 8912</a><br>
+          <a href="mailto:hello@kadakcoffee.in">hello@kadakcoffee.in</a>
+        </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>&copy; 2026 Kadak Coffee &amp; Bakes. Built as a student project for the Website Development course.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
